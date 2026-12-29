@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html class="scroll-smooth dark" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>UniverseHost | Galactic Precision in Cloud Hosting</title>
+<meta content="Simplified Cloud Hosting Solutions for visionary entrepreneurs and technical decision-makers." name="description">
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "space-deep": "#030712",
+          "space-abyss": "#02040a",
+          "space-void": "#040814",
+          "background": "#040814",
+          "surface": "#070e1e",
+          "surface-container": "#0c152a",
+          "surface-container-high": "#111c36",
+          "surface-container-highest": "#172445",
+          "surface-container-low": "#081022",
+          "surface-container-lowest": "#030710",
+          "primary": "#38bdf8",
+          "primary-container": "#00d4ff",
+          "on-primary": "#020a17",
+          "secondary": "#2563eb",
+          "secondary-container": "#1d4ed8",
+          "glow-cyan": "#00d4ff",
+          "glow-sky": "#38bdf8",
+          "text-primary": "#f8fafc",
+          "text-muted": "#94a3b8",
+          "text-dim": "#64748b",
+          "surface-glass": "rgba(8, 16, 36, 0.72)",
+          "surface-glass-border": "rgba(56, 189, 248, 0.22)",
+          "outline": "#334155",
+          "outline-variant": "rgba(56, 189, 248, 0.18)",
+          "success-text": "#34d399"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "2xl": "1rem",
+          "3xl": "1.5rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "margin-desktop": "64px",
+          "margin-mobile": "20px"
+        },
+        "fontFamily": {
+          "display-lg": ["Space Grotesk", "sans-serif"],
+          "headline-lg": ["Space Grotesk", "sans-serif"],
+          "headline-md": ["Space Grotesk", "sans-serif"],
+          "title-lg": ["Space Grotesk", "Manrope", "sans-serif"],
+          "body-md": ["Manrope", "sans-serif"],
+          "label-sm": ["Space Grotesk", "monospace"]
+        },
+        "fontSize": {
+          "title-lg": ["17px", {"lineHeight": "1.4", "fontWeight": "600"}],
+          "display-lg": ["64px", {"lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+          "body-md": ["14px", {"lineHeight": "1.7", "fontWeight": "400"}],
+          "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+          "display-lg-mobile": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+          "label-sm": ["11px", {"lineHeight": "1.2", "letterSpacing": "0.14em", "fontWeight": "600"}],
+          "headline-md": ["22px", {"lineHeight": "1.35", "fontWeight": "500"}]
+        },
+        "boxShadow": {
+          "neon-cyan": "0 0 24px -4px rgba(0, 212, 255, 0.4)",
+          "neon-blue": "0 0 30px -6px rgba(37, 99, 235, 0.5)",
+          "glow-subtle": "0 0 40px -10px rgba(56, 189, 248, 0.15)"
+        }
+      },
+    },
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .space-grid-bg {
+    background-image: 
+      radial-gradient(circle at 50% 10%, rgba(37, 99, 235, 0.15) 0%, transparent 60%),
+      radial-gradient(circle at 85% 30%, rgba(0, 212, 255, 0.08) 0%, transparent 45%),
+      linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  }
+  .glass-panel {
+    background: rgba(8, 16, 36, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+  }
+  .glass-panel-hover:hover {
+    border-color: rgba(0, 212, 255, 0.45);
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.15);
+  }
+  .asymmetric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 0.8fr;
+    gap: 24px;
+  }
+  @media (max-width: 900px) {
+    .asymmetric-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.04); }
+  }
+  .orbital-glow {
+    animation: pulseGlow 6s ease-in-out infinite;
+  }
+  .responsive-side-padding {
+    padding-left: 4vw !important;
+    padding-right: 4vw !important;
+  }
+  @media (min-width: 768px) {
+    .responsive-side-padding {
+      padding-left: 7vw !important;
+      padding-right: 7vw !important;
+    }
+  }
+  @media (min-width: 1024px) {
+    .responsive-side-padding {
+      padding-left: 20vw !important;
+      padding-right: 20vw !important;
+    }
+  }
+  html {
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+</style>
+</head>
+<body class="bg-space-void text-text-primary font-body-md selection:bg-glow-cyan selection:text-space-void space-grid-bg relative min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-[#030814]/80 backdrop-blur-xl border-b border-glow-sky/15 transition-all duration-300 responsive-side-padding">
+<a class="flex items-center shrink-0" href="index.html">
+<img alt="UniverseHost - Simplified Cloud Hosting Solutions" class="h-8 sm:h-10 md:h-12 w-auto object-contain" src="./images/UniverseHost_-_White_Horizontal_Logo.png">
+</a>
+<nav class="hidden md:flex gap-8 items-center text-sm tracking-wide">
+<a class="text-glow-cyan font-semibold border-b-2 border-glow-cyan pb-1 drop-shadow-[0_0_8px_rgba(0,212,255,0.6)] font-title-lg" href="index.html">Home</a>
+<a class="text-text-muted hover:text-white hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)] transition-all font-title-lg" href="our-services.html"> Our Services</a>
+<a class="text-text-muted hover:text-white hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)] transition-all font-title-lg" href="our-work.html">Our Work</a>
+<a class="text-text-muted hover:text-white hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)] transition-all font-title-lg" href="about-us.html">About Us</a>
+<a class="text-text-muted hover:text-white hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)] transition-all font-title-lg" href="contact-us.html">Contact Us</a>
+</nav>
+<div class="flex items-center gap-2.5 md:gap-4">
+<a href="get-a-quote.html" class="bg-gradient-to-r from-secondary to-[#0284c7] text-white border border-glow-sky/40 px-3.5 py-1.5 md:px-6 md:py-2.5 rounded-full font-title-lg text-xs md:text-sm tracking-wider uppercase font-semibold transition-all hover:shadow-[0_0_20px_rgba(0,212,255,0.5)] hover:border-glow-cyan active:scale-95 whitespace-nowrap">
+    Get a Quote
+</a>
+<button aria-expanded="false" aria-label="Toggle navigation menu" class="md:hidden flex items-center justify-center w-9 h-9 rounded-lg bg-surface-container/80 border border-glow-sky/30 text-glow-cyan hover:text-white hover:border-glow-cyan transition-all active:scale-95" id="mobile-menu-btn" onclick="const m=document.getElementById('mobile-menu'),i=this.querySelector('span');m.classList.toggle('hidden');m.classList.toggle('flex');const open=!m.classList.contains('hidden');this.setAttribute('aria-expanded',open);i.textContent=open?'close':'menu';" type="button">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+</div>
+<nav class="hidden md:hidden absolute top-full left-0 w-full bg-[#030814]/95 backdrop-blur-2xl border-b border-glow-sky/20 py-4 flex-col gap-3 shadow-[0_15px_30px_rgba(0,0,0,0.85)] responsive-side-padding" id="mobile-menu">
+<a class="text-glow-cyan font-semibold py-1.5 border-l-2 border-glow-cyan pl-3 drop-shadow-[0_0_8px_rgba(0,212,255,0.6)] font-title-lg text-sm" href="index.html">Home</a>
+<a class="text-text-muted hover:text-white py-1.5 pl-3 transition-all font-title-lg text-sm" href="our-services.html"> Our Services</a>
+<a class="text-text-muted hover:text-white py-1.5 pl-3 transition-all font-title-lg text-sm" href="our-work.html">Our Work</a>
+<a class="text-text-muted hover:text-white py-1.5 pl-3 transition-all font-title-lg text-sm" href="about-us.html">About Us</a>
+<a class="text-text-muted hover:text-white py-1.5 pl-3 transition-all font-title-lg text-sm" href="contact-us.html">Contact Us</a>
+</nav>
+</header>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative min-h-[92vh] flex items-center justify-between gap-8 overflow-hidden px-margin-mobile md:px-margin-desktop py-28 responsive-side-padding">
+<!-- Cosmic Earth Background -->
+<div class="absolute inset-0 z-0 transition-all duration-700 opacity-100 translate-y-0">
+<div class="w-full h-full bg-cover bg-center opacity-70 scale-105 transition-transform duration-1000" data-alt="A cinematic, high-resolution wide shot of the Earth seen from low orbit at sunrise. The curve of the planet is sharp and detailed, with glowing city lights on the dark side and a thin, vibrant blue atmospheric haze illuminating the edge against the deep black of space. The scene is bright and airy, reflecting a modern corporate technology aesthetic with soft lens flares and a sense of vast, peaceful potential." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbQOgl8rVU9yNmXzAO8Zdp25NAOMwjxoUTTwwNkpaJ6yQi4WDIaBuTwy1ipeYWZnlt9k0vuIV0sKB7UzqdXcj34NXKDdQyZjv9ncesXkHx4KHChkbDBwJ-PcDhQSjqvTOfrlxtjO_CZIowYeyq-edUYvm8ZuGiNGjHQ4WDvnLPjf5ZMS_q7lOwyI20zPNj-2YbOEnLSKJSbYQfevzCjmR-Lw__2T3qeCz6qjCNhQNih1coop7OQLk7ro8k-gANZnOsTu_3K6FyCVY')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-space-void via-space-void/85 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-space-void via-transparent to-space-void/60"></div>
+<div class="orbital-glow absolute -top-32 right-1/4 w-[600px] h-[600px] rounded-full bg-glow-cyan/10 blur-[120px] pointer-events-none"></div>
+</div>
+<div class="relative z-10 max-w-2xl transition-all duration-700 opacity-100 translate-y-0">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container/80 border border-glow-sky/30 backdrop-blur-md mb-6">
+<span class="w-2 h-2 rounded-full bg-glow-cyan animate-ping"></span>
+<span class="font-label-sm text-[10px] tracking-[0.2em] text-glow-sky uppercase">Pretoria HQ // Managed Cloud Hosting</span>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-6 tracking-tight leading-none">
+    Upload Today,<br>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-glow-cyan via-glow-sky to-white drop-shadow-[0_0_20px_rgba(0,212,255,0.4)]">Live Tomorrow...</span>
+</h1>
+<p class="text-headline-md font-headline-md text-text-muted mb-10 max-w-xl font-light">
+    Galactic-scale hosting infrastructure designed for the next generation of digital pioneers.
+</p>
+<div class="flex flex-wrap items-center gap-4">
+<button class="bg-[#00d4ff] hover:bg-[#38bdf8] text-space-void px-9 py-4 rounded-xl font-title-lg text-sm uppercase tracking-wider font-bold transition-all shadow-[0_0_25px_rgba(0,212,255,0.5)] hover:shadow-[0_0_35px_rgba(0,212,255,0.8)] active:scale-95 flex items-center gap-2">
+<span class="">Launch Your Universe</span>
+<span class="material-symbols-outlined text-lg">rocket_launch</span>
+</button>
+<button class="glass-panel text-glow-sky hover:text-white px-9 py-4 rounded-xl font-title-lg text-sm uppercase tracking-wider font-medium transition-all hover:bg-glow-sky/10 hover:border-glow-cyan active:scale-95">
+    Explore Orbit
+</button>
+</div>
+<!-- Hostinger Shared Hosting infrastructure metrics -->
+<div class="mt-14 pt-8 border-t border-glow-sky/15 grid grid-cols-3 max-w-lg gap-4 text-left">
+<div>
+<p class="font-label-sm text-[10px] uppercase tracking-widest text-text-dim">Web Server</p>
+<p class="font-display-lg text-lg text-white font-semibold">LiteSpeed</p>
+<span class="text-xs text-glow-sky/80">NVMe SSD Storage</span>
+</div>
+<div>
+<p class="font-label-sm text-[10px] uppercase tracking-widest text-text-dim">Bandwidth</p>
+<p class="font-display-lg text-lg text-white font-semibold">Unmetered</p>
+<span class="text-xs text-glow-sky/80">Free SSL &amp; CDN</span>
+</div>
+<div>
+<p class="font-label-sm text-[10px] uppercase tracking-widest text-text-dim">Availability</p>
+<p class="font-display-lg text-lg text-white font-semibold">99.9%</p>
+<span class="text-xs text-emerald-400">Uptime Guarantee</span>
+</div>
+</div>
+</div>
+<!-- Animated Orbital HUD Elements -->
+<div class="hidden lg:flex flex-col shrink-0 space-y-4 transition-all duration-700 opacity-100 translate-y-0 z-20">
+<div class="glass-panel p-5 rounded-2xl w-72 backdrop-blur-2xl shadow-[0_0_30px_rgba(0,0,0,0.5)] border border-glow-sky/25">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-[11px] uppercase tracking-widest text-text-muted flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> System Uptime
+</span>
+<span class="text-emerald-400 font-mono font-bold text-sm tracking-wide">99.9%</span>
+</div>
+<div class="w-full bg-surface-container-highest/80 h-1.5 rounded-full overflow-hidden p-0.5">
+<div class="bg-gradient-to-r from-secondary to-glow-cyan w-[99.9%] h-full rounded-full shadow-[0_0_10px_#00d4ff]"></div>
+</div>
+<div class="mt-2 text-[10px] text-text-dim font-mono flex justify-between">
+<span class="">HOSTINGER STACK</span>
+<span class="">SLA GUARANTEED</span>
+</div>
+</div>
+<div class="glass-panel p-5 rounded-2xl w-72 backdrop-blur-2xl shadow-[0_0_30px_rgba(0,0,0,0.5)] border border-glow-sky/25">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-[11px] uppercase tracking-widest text-text-muted flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-glow-cyan animate-pulse"></span> Storage &amp; Speed
+</span>
+<span class="text-glow-cyan font-mono font-bold text-sm tracking-wide">NVMe SSD</span>
+</div>
+<div class="w-full bg-surface-container-highest/80 h-1.5 rounded-full overflow-hidden p-0.5">
+<div class="bg-glow-cyan w-[92%] h-full rounded-full shadow-[0_0_10px_#00d4ff]"></div>
+</div>
+<div class="mt-2 text-[10px] text-text-dim font-mono flex justify-between">
+<span class="">LITESPEED + CDN</span>
+<span class="">UNMETERED</span>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-xl w-72 border border-glow-sky/20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></div>
+<span class="font-label-sm text-[11px] text-text-muted uppercase tracking-wider">Protection</span>
+</div>
+<span class="text-xs font-mono text-glow-sky">FREE SSL + BACKUPS</span>
+</div>
+</div>
+</section>
+<!-- Service Overview (Astronomical Command Cards) -->
+<section class="py-28 px-margin-mobile md:px-margin-desktop relative responsive-side-padding">
+<div class="mb-14 text-center max-w-2xl mx-auto transition-all duration-700 opacity-100 translate-y-0">
+<span class="font-label-sm text-[11px] uppercase tracking-[0.25em] text-glow-cyan">— SERVICES &amp; PROTOCOLS</span>
+<h2 class="font-display-lg text-3xl md:text-4xl text-white font-semibold mt-2">Orbital Infrastructure Solutions</h2>
+<p class="text-text-muted text-sm mt-3">Managed NVMe cloud hosting, custom web development, and reliable mobile experiences.</p>
+</div>
+<div class="asymmetric-grid transition-all duration-700 opacity-100 translate-y-0">
+<!-- Card 1 -->
+<div class="col-span-1 glass-panel glass-panel-hover p-9 rounded-3xl flex flex-col justify-between group transition-all duration-500 relative overflow-hidden bg-gradient-to-b from-[#08132b]/80 to-[#040916]/90">
+<div class="absolute -top-20 -right-20 w-44 h-44 rounded-full bg-glow-cyan/10 blur-3xl pointer-events-none group-hover:bg-glow-cyan/20 transition-all"></div>
+<div>
+<div class="w-14 h-14 rounded-2xl bg-secondary/20 border border-glow-cyan/40 flex items-center justify-center mb-7 group-hover:shadow-[0_0_20px_rgba(0,212,255,0.4)] transition-all">
+<span class="material-symbols-outlined text-glow-cyan text-3xl">cloud_upload</span>
+</div>
+<div class="text-[10px] font-mono tracking-widest text-glow-sky/60 uppercase mb-2">PROTOCOL // 01</div>
+<h3 class="font-headline-lg text-2xl text-white mb-3 tracking-tight group-hover:text-glow-cyan transition-colors">Web Hosting</h3>
+<p class="text-text-muted text-sm leading-relaxed">Fast NVMe SSD storage on LiteSpeed web servers with unmetered bandwidth, built-in CDN, free SSL, and a 99.9% uptime guarantee.</p>
+</div>
+<div class="pt-8 border-t border-glow-sky/10 mt-8">
+<a class="font-title-lg text-xs uppercase tracking-wider text-glow-cyan group-hover:text-white flex items-center gap-2 transition-colors font-semibold" href="#">
+Learn More <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="col-span-1 glass-panel glass-panel-hover p-9 rounded-3xl flex flex-col justify-between group transition-all duration-500 relative overflow-hidden bg-gradient-to-b from-[#0b1735]/90 to-[#050b1b]/95 border-glow-sky/35 shadow-[0_0_35px_rgba(37,99,235,0.15)]">
+<div class="absolute -top-20 -right-20 w-44 h-44 rounded-full bg-secondary/30 blur-3xl pointer-events-none group-hover:bg-glow-sky/30 transition-all"></div>
+<div>
+<div class="w-14 h-14 rounded-2xl bg-glow-cyan/15 border border-glow-cyan/50 flex items-center justify-center mb-7 group-hover:shadow-[0_0_25px_rgba(0,212,255,0.5)] transition-all">
+<span class="material-symbols-outlined text-glow-cyan text-3xl">code</span>
+</div>
+<div class="text-[10px] font-mono tracking-widest text-glow-cyan uppercase mb-2">ENGINEERING // 02</div>
+<h3 class="font-headline-lg text-2xl text-white mb-3 tracking-tight group-hover:text-glow-cyan transition-colors">Web Development</h3>
+<p class="text-text-muted text-sm leading-relaxed">Custom-built orbital stations for your brand. Built for speed, security, and conversion across all constellations.</p>
+</div>
+<div class="pt-8 border-t border-glow-sky/10 mt-8">
+<a class="font-title-lg text-xs uppercase tracking-wider text-glow-cyan group-hover:text-white flex items-center gap-2 transition-colors font-semibold" href="#">
+Build Together <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="col-span-1 glass-panel glass-panel-hover p-9 rounded-3xl flex flex-col justify-between group transition-all duration-500 relative overflow-hidden bg-gradient-to-b from-[#08132b]/80 to-[#040916]/90">
+<div class="absolute -top-20 -right-20 w-44 h-44 rounded-full bg-glow-sky/10 blur-3xl pointer-events-none group-hover:bg-glow-sky/20 transition-all"></div>
+<div>
+<div class="w-14 h-14 rounded-2xl bg-secondary/20 border border-glow-cyan/40 flex items-center justify-center mb-7 group-hover:shadow-[0_0_20px_rgba(0,212,255,0.4)] transition-all">
+<span class="material-symbols-outlined text-glow-cyan text-3xl">phonelink_setup</span>
+</div>
+<div class="text-[10px] font-mono tracking-widest text-glow-sky/60 uppercase mb-2">INTERFACE // 03</div>
+<h3 class="font-headline-lg text-2xl text-white mb-3 tracking-tight group-hover:text-glow-cyan transition-colors">Mobile Apps</h3>
+<p class="text-text-muted text-sm leading-relaxed">Native and cross-platform experiences that put your business in the palm of every hand across the globe.</p>
+</div>
+<div class="pt-8 border-t border-glow-sky/10 mt-8">
+<a class="font-title-lg text-xs uppercase tracking-wider text-glow-cyan group-hover:text-white flex items-center gap-2 transition-colors font-semibold" href="#">
+Start Design <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- The "Shop" Analogy Section (Cosmic Analogy Matrix) -->
+<section class="py-28 px-margin-mobile md:px-margin-desktop relative overflow-hidden bg-gradient-to-b from-space-void via-[#060e22] to-space-void border-y border-glow-sky/15 responsive-side-padding">
+<div class="orbital-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-secondary/15 blur-[140px] pointer-events-none transition-all duration-700 opacity-100 translate-y-0"></div>
+<div class="max-w-4xl mx-auto text-center mb-16 relative z-10 transition-all duration-700 opacity-100 translate-y-0">
+<span class="font-label-sm text-[11px] uppercase tracking-[0.25em] text-glow-cyan">— DECODING THE MATRIX</span>
+<h2 class="font-display-lg text-headline-lg md:text-display-lg mb-4 text-white font-semibold mt-2">Cloud Hosting, Explained.</h2>
+<p class="text-headline-md text-text-muted max-w-2xl mx-auto font-light">We make the complex technicalities as simple as opening a storefront on main street.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative z-10 transition-all duration-700 opacity-100 translate-y-0">
+<!-- Analogy 1 -->
+<div class="glass-panel p-7 rounded-2xl flex flex-col items-center text-center space-y-4 border-glow-sky/20 hover:border-glow-cyan/50 hover:shadow-[0_0_25px_rgba(0,212,255,0.15)] transition-all">
+<div class="w-20 h-20 rounded-2xl bg-secondary/20 border border-glow-cyan/40 flex items-center justify-center text-glow-cyan shadow-[0_0_15px_rgba(0,212,255,0.25)]">
+<span class="material-symbols-outlined text-3xl">location_on</span>
+</div>
+<div>
+<h4 class="font-title-lg text-base text-white">Domain Name</h4>
+<p class="font-label-sm text-[10px] uppercase text-glow-cyan tracking-widest mt-1">The Address</p>
+</div>
+<p class="text-body-md text-xs text-text-muted leading-relaxed">Your unique coordinate in the digital universe where people find you.</p>
+</div>
+<!-- Analogy 2 -->
+<div class="glass-panel p-7 rounded-2xl flex flex-col items-center text-center space-y-4 border-glow-sky/20 hover:border-glow-cyan/50 hover:shadow-[0_0_25px_rgba(0,212,255,0.15)] transition-all">
+<div class="w-20 h-20 rounded-2xl bg-secondary/20 border border-glow-cyan/40 flex items-center justify-center text-glow-cyan shadow-[0_0_15px_rgba(0,212,255,0.25)]">
+<span class="material-symbols-outlined text-3xl">storefront</span>
+</div>
+<div>
+<h4 class="font-title-lg text-base text-white">Web Hosting</h4>
+<p class="font-label-sm text-[10px] uppercase text-glow-cyan tracking-widest mt-1">The Stand</p>
+</div>
+<p class="text-body-md text-xs text-text-muted leading-relaxed">The physical space and foundations where your business lives and breathes.</p>
+</div>
+<!-- Analogy 3 -->
+<div class="glass-panel p-7 rounded-2xl flex flex-col items-center text-center space-y-4 border-glow-sky/20 hover:border-glow-cyan/50 hover:shadow-[0_0_25px_rgba(0,212,255,0.15)] transition-all">
+<div class="w-20 h-20 rounded-2xl bg-secondary/20 border border-glow-cyan/40 flex items-center justify-center text-glow-cyan shadow-[0_0_15px_rgba(0,212,255,0.25)]">
+<span class="material-symbols-outlined text-3xl">lock</span>
+</div>
+<div>
+<h4 class="font-title-lg text-base text-white">SSL Security</h4>
+<p class="font-label-sm text-[10px] uppercase text-glow-cyan tracking-widest mt-1">The Guard Post</p>
+</div>
+<p class="text-body-md text-xs text-text-muted leading-relaxed">Professional protection ensuring every visitor transaction is encrypted and safe.</p>
+</div>
+<!-- Analogy 4 -->
+<div class="glass-panel p-7 rounded-2xl flex flex-col items-center text-center space-y-4 border-glow-sky/20 hover:border-glow-cyan/50 hover:shadow-[0_0_25px_rgba(0,212,255,0.15)] transition-all">
+<div class="w-20 h-20 rounded-2xl bg-secondary/20 border border-glow-cyan/40 flex items-center justify-center text-glow-cyan shadow-[0_0_15px_rgba(0,212,255,0.25)]">
+<span class="material-symbols-outlined text-3xl">notification_important</span>
+</div>
+<div>
+<h4 class="font-title-lg text-base text-white">SiteLock</h4>
+<p class="font-label-sm text-[10px] uppercase text-glow-cyan tracking-widest mt-1">The Alarm</p>
+</div>
+<p class="text-body-md text-xs text-text-muted leading-relaxed">Automated security scanning, DDoS protection, and scheduled backups to keep your business safe.</p>
+</div>
+</div>
+</section>
+<!-- Pretoria Operations & Global Client Reach -->
+<section class="py-28 px-margin-mobile md:px-margin-desktop overflow-hidden relative responsive-side-padding">
+<div class="flex flex-col md:flex-row items-center gap-16 transition-all duration-700 opacity-100 translate-y-0">
+<div class="w-full md:w-1/2">
+<span class="font-label-sm text-[11px] uppercase tracking-[0.25em] text-glow-cyan">— OPERATIONS &amp; CLIENT REACH</span>
+<h2 class="font-display-lg text-headline-lg md:text-display-lg text-white mb-4 mt-2 font-semibold">Local HQ. Global Clients.</h2>
+<p class="text-headline-md text-text-muted mb-10 font-light">We operate strictly out of Annlin, Pretoria, Gauteng — delivering managed websites and built-in CDN hosting for businesses across South Africa, the USA, and the UK.</p>
+<div class="space-y-4">
+<!-- HQ -->
+<div class="glass-panel p-4 rounded-2xl border-glow-sky/20 hover:border-glow-cyan/50 transition-all flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/30 border border-glow-cyan/40 text-glow-cyan flex items-center justify-center font-mono font-bold text-sm shadow-[0_0_12px_rgba(0,212,255,0.25)]">
+PT
+</div>
+<div>
+<h5 class="font-title-lg text-white text-base">Pretoria Headquarters</h5>
+<p class="text-body-md text-xs text-text-muted">Annlin, Pretoria, 0066, Gauteng</p>
+</div>
+</div>
+<div class="text-right font-mono">
+<span class="text-xs text-emerald-400 font-semibold block">HQ ONLINE</span>
+<span class="text-[10px] text-text-dim">SOUTH AFRICA</span>
+</div>
+</div>
+<!-- Client Region 1 -->
+<div class="glass-panel p-4 rounded-2xl border-glow-sky/20 hover:border-glow-cyan/50 transition-all flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-glow-cyan/20 border border-glow-cyan/50 text-glow-cyan flex items-center justify-center font-mono font-bold text-sm shadow-[0_0_12px_rgba(0,212,255,0.25)]">
+US
+</div>
+<div>
+<h5 class="font-title-lg text-white text-base">Dallas Client Region</h5>
+<p class="text-body-md text-xs text-text-muted">Clients Served Across Dallas, USA</p>
+</div>
+</div>
+<div class="text-right font-mono">
+<span class="text-xs text-emerald-400 font-semibold block">CLIENT BASE</span>
+<span class="text-[10px] text-text-dim">CDN DELIVERED</span>
+</div>
+</div>
+<!-- Client Region 2 -->
+<div class="glass-panel p-4 rounded-2xl border-glow-sky/20 hover:border-glow-cyan/50 transition-all flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/30 border border-glow-cyan/40 text-glow-cyan flex items-center justify-center font-mono font-bold text-sm shadow-[0_0_12px_rgba(0,212,255,0.25)]">
+UK
+</div>
+<div>
+<h5 class="font-title-lg text-white text-base">London Client Region</h5>
+<p class="text-body-md text-xs text-text-muted">Clients Served in London, UK</p>
+</div>
+</div>
+<div class="text-right font-mono">
+<span class="text-xs text-emerald-400 font-semibold block">CLIENT BASE</span>
+<span class="text-[10px] text-text-dim">CDN DELIVERED</span>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 relative">
+<!-- Rotating Sci-Fi Ring Frame -->
+<div class="aspect-square rounded-full border border-dashed border-glow-sky/30 absolute inset-0 animate-spin" style="animation-duration: 40s;"></div>
+<div class="aspect-square rounded-full border border-glow-cyan/20 absolute inset-4"></div>
+<div class="relative z-10 aspect-square glass-panel rounded-3xl overflow-hidden shadow-[0_0_40px_rgba(0,212,255,0.2)] border border-glow-cyan/40 p-2">
+<div class="w-full h-full rounded-2xl bg-cover bg-center relative overflow-hidden" data-alt="A stylized, minimalist world map highlighting connections between UniverseHost headquarters in Pretoria, South Africa and client regions in Dallas and London. The map has a clean, modern technology feel with thin geometric grid lines." data-location="Pretoria HQ; Clients in Dallas &amp; London" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4_srMlvB2lfmzkvLZHFEEncZqbqazGyA26pEUShf4ZEwikFaZC2rxhxDJrReFH5D9-VGgmSCwA6rcx015znIkby1f_Ps_TfkpYakRtzaStZNWTduyeIWQWOhgpQrTr5zsLqGNucj1kT47ezixay-X1jIlBw_035bcCwMdyE7pL2kuzFWWw-XnksRO9CGIq3KpOTpgLkBr-SS_dtaUsI8xy9JPdvdWbQl7G7c5QRlagwzR9ItZt4s0Y7peZWghRH-Lfv_0n5K_7dQ'); filter: contrast(1.15) brightness(0.85);">
+<!-- Dark astronomical matrix filter overlay -->
+<div class="absolute inset-0 bg-[#040916]/40 mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-space-void via-transparent to-transparent"></div>
+<!-- HUD Coordinates Overlay -->
+<div class="absolute top-4 left-4 font-mono text-[10px] text-glow-cyan/80 bg-space-void/80 px-2 py-1 rounded border border-glow-sky/20">
+HQ: PRETORIA, ZA // CLIENTS: SA · USA · UK
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Proof (Mission Testimonials) -->
+<section class="py-28 px-margin-mobile md:px-margin-desktop bg-[#030713] relative border-t border-glow-sky/15 responsive-side-padding">
+<div class="text-center mb-16 transition-all duration-700 opacity-100 translate-y-0">
+<p class="font-label-sm text-[11px] uppercase tracking-[0.25em] text-glow-cyan mb-4">— MISSION LOGS // REPUTATION</p>
+<h3 class="font-display-lg text-2xl md:text-3xl text-white font-semibold mb-8">Trusted by Market Leaders</h3>
+<div class="flex flex-wrap justify-center items-center gap-10 opacity-70">
+<div class="h-9 px-6 bg-surface-container/60 border border-glow-sky/20 rounded-lg flex items-center font-mono text-xs text-text-muted tracking-wider">VERTEX.DIGITAL</div>
+<div class="h-9 px-6 bg-surface-container/60 border border-glow-sky/20 rounded-lg flex items-center font-mono text-xs text-text-muted tracking-wider">A-SPACE CORP</div>
+<div class="h-9 px-6 bg-surface-container/60 border border-glow-sky/20 rounded-lg flex items-center font-mono text-xs text-text-muted tracking-wider">ORBITAL MEDIA</div>
+<div class="h-9 px-6 bg-surface-container/60 border border-glow-sky/20 rounded-lg flex items-center font-mono text-xs text-text-muted tracking-wider">PRETORIA PROV</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 transition-all duration-700 opacity-100 translate-y-0">
+<!-- Review 1 -->
+<div class="glass-panel p-10 rounded-3xl border-l-4 border-l-glow-cyan border-glow-sky/20 hover:border-glow-cyan/40 transition-all bg-[#08132b]/60 relative">
+<span class="material-symbols-outlined text-glow-cyan text-4xl mb-6 block" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<p class="text-headline-md font-body-md text-text-primary italic mb-8 leading-relaxed">
+    "UniverseHost transformed our local agency into a global player. Their uptime isn't just a promise; it's the foundation of our business."
+</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-gradient-to-tr from-secondary to-glow-cyan flex items-center justify-center font-mono font-bold text-space-void">
+SJ
+</div>
+<div>
+<p class="font-bold text-white text-base">Sarah Jenkins</p>
+<p class="text-xs text-glow-sky font-mono">CTO, Vertex Digital</p>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="glass-panel p-10 rounded-3xl border-l-4 border-l-secondary border-glow-sky/20 hover:border-glow-cyan/40 transition-all bg-[#08132b]/60 relative">
+<span class="material-symbols-outlined text-glow-sky text-4xl mb-6 block" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<p class="text-headline-md font-body-md text-text-primary italic mb-8 leading-relaxed">
+    "Finally, a hosting company that speaks human. The shop analogy helped us understand exactly what we were paying for. Brilliant service."
+</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-gradient-to-tr from-secondary to-primary-container flex items-center justify-center font-mono font-bold text-space-void">
+MT
+</div>
+<div>
+<p class="font-bold text-white text-base">Markus Theron</p>
+<p class="text-xs text-glow-sky font-mono">Founder, Pretoria Provisions</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA (Command Station Countdown) -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop text-center relative overflow-hidden bg-space-void text-white border-t border-glow-sky/20 responsive-side-padding">
+<div class="absolute inset-0 opacity-20 transition-all duration-700 opacity-100 translate-y-0">
+<div class="w-full h-full bg-cover bg-fixed" data-alt="A macro shot of intricate high-performance server circuitry and cooling pipes. The lighting is cold and clinical, featuring neon blue highlights that trace the path of data flow. The style is ultra-modern and industrial, reinforcing the concept of galactic precision and high-performance infrastructure in a corporate cloud hosting context." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBk5yDj_LhhkH5MC5V3EWbITRpHw01e0hmFIh7RJ-AWZ2QQEcfnwgZkhlj--PIIEJjbLctFtTju0STkMP0H0-1QOQmchoIbQ11aQeCgk3K1-T7QXhfdyvBbZ89k-55v1XusThw7KA5Id2A2xg_bQ3eIab-9eOj2Igwjabp5HW2pnk1saeIYeT7xBATPp1c7GoSftkGjT8srLnnooVPkFJbQGMovTVuBT2ows_-r68LDjX4WbHDUG25iI-IvB0QhZQwpkvhlWGllc6w')"></div>
+</div>
+<div class="orbital-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-glow-cyan/15 blur-[160px] pointer-events-none transition-all duration-700 opacity-100 translate-y-0"></div>
+<div class="relative z-10 max-w-3xl mx-auto transition-all duration-700 opacity-100 translate-y-0">
+<span class="font-label-sm text-[11px] uppercase tracking-[0.3em] text-glow-cyan mb-4 block">— INITIALIZE SEQUENCE</span>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 font-semibold tracking-tight">Your Universe Awaits.</h2>
+<p class="text-headline-md mb-12 max-w-2xl mx-auto text-text-muted font-light">Secure your position in the cloud with orbital-grade reliability and galactic support.</p>
+<div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+<button class="w-full sm:w-auto bg-glow-cyan hover:bg-[#38bdf8] text-space-void px-12 py-5 rounded-full font-title-lg text-base font-bold transition-all shadow-[0_0_30px_rgba(0,212,255,0.6)] hover:shadow-[0_0_40px_rgba(0,212,255,0.9)] hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+<span class="">Launch Your Universe Now</span>
+<span class="material-symbols-outlined font-bold">arrow_forward</span>
+</button>
+<button class="w-full sm:w-auto glass-panel hover:bg-glow-sky/10 text-white px-8 py-5 rounded-full font-title-lg text-base font-medium transition-all border-glow-sky/30">
+    Schedule Consultation
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-margin-mobile md:px-margin-desktop pt-16 pb-24 md:pb-10 bg-[#02050e] border-t border-cyan-500/20 text-slate-400 responsive-side-padding">
+    <div class="w-full max-w-7xl mx-auto">
+
+      <!-- 3-Column Main Content Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+
+        <!-- Column 1: Brand Logo, Description & Social Icons -->
+        <div class="flex flex-col items-start max-w-xs">
+          <!-- UniverseHost White Horizontal Logo -->
+          <!-- Update the `src` path if your image is inside a subfolder (e.g., images/UniverseHost - White Horizontal Logo.png) -->
+          <a href="index.html" class="inline-block mb-5 focus:outline-none" aria-label="UniverseHost Home">
+            <img
+              id="universehost-logo"
+              src="./images/UniverseHost_-_White_Horizontal_Logo.png"
+              alt="UniverseHost — Simplified Cloud Hosting Solutions"
+              class="h-16 w-auto object-contain"
+            />
+          </a>
+
+          <!-- Tagline Paragraph -->
+          <p class="font-body-md text-sm text-slate-400 mb-6 leading-relaxed">
+            Galactic Precision in Cloud Hosting. Empowering your mission from Pretoria to the stars.
+          </p>
+
+          <!-- Social & Contact Icons: LinkedIn, Instagram, Facebook, Email -->
+          <div class="flex items-center gap-3">
+            <!-- LinkedIn -->
+            <a
+              href="https://www.linkedin.com/company/74553842"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="UniverseHost on LinkedIn"
+              class="w-9 h-9 rounded-lg bg-slate-900/90 border border-cyan-500/20 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/60 transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a
+              href="https://www.instagram.com/universe_host/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="UniverseHost on Instagram"
+              class="w-9 h-9 rounded-lg bg-slate-900/90 border border-cyan-500/20 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/60 transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+              </svg>
+            </a>
+
+            <!-- Facebook -->
+            <a
+              href="https://www.facebook.com/Universe.Host21"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="UniverseHost on Facebook"
+              class="w-9 h-9 rounded-lg bg-slate-900/90 border border-cyan-500/20 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/60 transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+              </svg>
+            </a>
+
+            <!-- Email -->
+            <a
+              href="mailto:info@universehost.co.za"
+              aria-label="Email UniverseHost"
+              class="w-9 h-9 rounded-lg bg-slate-900/90 border border-cyan-500/20 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/60 transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="flex flex-col gap-3 text-sm md:justify-self-center">
+          <h5 class="font-label-sm text-xs text-cyan-400 font-semibold uppercase tracking-widest mb-1">
+            Quick Links
+          </h5>
+          <a class="text-slate-400 hover:text-cyan-300 transition-colors" href="our-services.html">
+            Our Services
+          </a>
+          <a class="text-slate-400 hover:text-cyan-300 transition-colors" href="our-work.html">
+            Our Work
+          </a>
+          <a class="text-slate-400 hover:text-cyan-300 transition-colors" href="about-us.html">
+            About Us
+          </a>
+          <a class="text-slate-400 hover:text-cyan-300 transition-colors" href="contact-us.html">
+            Contact Us
+          </a>
+        </div>
+
+        <!-- Column 3: Legal -->
+        <div class="flex flex-col gap-3 text-sm md:justify-self-end">
+          <h5 class="font-label-sm text-xs text-cyan-400 font-semibold uppercase tracking-widest mb-1">
+            Legal
+          </h5>
+          <a class="text-slate-400 hover:text-cyan-300 transition-colors" href="#">
+            Privacy Policy
+          </a>
+          <a class="text-slate-400 hover:text-cyan-300 transition-colors" href="#">
+            Terms of Service
+          </a>
+          <a class="text-slate-400 hover:text-cyan-300 transition-colors" href="#">
+            SLA
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Full-Width Bottom Copyright Row (Vertically Middle & Horizontally Centre Aligned) -->
+      <div class="w-full mt-14 pt-8 border-t border-slate-800/80 flex items-center justify-center text-center">
+        <p class="font-body-md text-xs text-slate-300">
+          © <span class="copyright-year">2026</span> UniverseHost (Powered by I.T. Universe PTY LTD). Galactic Precision in Cloud Hosting.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+<!-- Floating WhatsApp Business Button -->
+<a
+  href="https://wa.me/27645064319"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with UniverseHost on WhatsApp (+27 64 506 4319)"
+  class="fixed z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-[0_8px_28px_rgba(37,211,102,0.45),0_0_20px_rgba(0,212,255,0.25)] border border-white/25 hover:scale-105 hover:shadow-[0_10px_32px_rgba(37,211,102,0.65)] active:scale-95 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+  style="bottom: max(1.75rem, calc(env(safe-area-inset-bottom, 0px) + 1.25rem)); right: max(1.75rem, calc(env(safe-area-inset-right, 0px) + 1.25rem));"
+>
+  <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.19-.31a8.19 8.19 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.56c.12.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.07-.1-.23-.17-.48-.29s-1.48-.73-1.71-.81c-.23-.09-.4-.13-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48Z" />
+  </svg>
+</a>
+<script>
+    // Automatic copyright year rollover
+    document.querySelectorAll('.copyright-year').forEach((el) => {
+        el.textContent = String(new Date().getFullYear());
+    });
+
+    // Micro-interactions for navigation
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 40) {
+            header.classList.add('py-3', 'bg-[#030814]/95', 'shadow-[0_10px_30px_rgba(0,0,0,0.8)]');
+            header.classList.remove('py-4', 'bg-[#030814]/80');
+        } else {
+            header.classList.add('py-4', 'bg-[#030814]/80');
+            header.classList.remove('py-3', 'bg-[#030814]/95', 'shadow-[0_10px_30px_rgba(0,0,0,0.8)]');
+        }
+    });
+
+    // Animation observer for revealing content
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+                entry.target.classList.remove('opacity-0', 'translate-y-8');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('section > div').forEach(el => {
+        el.classList.add('transition-all', 'duration-700');
+        observer.observe(el);
+    });
+</script>
+</body>
+</html>

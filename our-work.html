@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html class="scroll-smooth dark" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Portfolio | UniverseHost</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "space-deep": "#030712",
+          "space-abyss": "#02040a",
+          "space-void": "#040814",
+          "background": "#040814",
+          "surface": "#070e1e",
+          "surface-container": "#0c152a",
+          "surface-container-high": "#111c36",
+          "surface-container-highest": "#172445",
+          "surface-container-low": "#081022",
+          "surface-container-lowest": "#030710",
+          "primary": "#38bdf8",
+          "primary-container": "#00d4ff",
+          "on-primary": "#020a17",
+          "secondary": "#2563eb",
+          "secondary-container": "#1d4ed8",
+          "glow-cyan": "#00d4ff",
+          "glow-sky": "#38bdf8",
+          "electric-blue": "#2563eb",
+          "tech-highlight": "#60a5fa",
+          "text-primary": "#f8fafc",
+          "text-muted": "#94a3b8",
+          "text-dim": "#64748b",
+          "surface-glass": "rgba(8, 16, 36, 0.72)",
+          "surface-glass-border": "rgba(56, 189, 248, 0.22)",
+          "outline": "#334155",
+          "outline-variant": "rgba(56, 189, 248, 0.18)",
+          "success-text": "#34d399"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "2xl": "1rem",
+          "3xl": "1.5rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "margin-desktop": "64px",
+          "margin-mobile": "20px"
+        },
+        "fontFamily": {
+          "display-lg": ["Space Grotesk", "sans-serif"],
+          "headline-lg": ["Space Grotesk", "sans-serif"],
+          "headline-md": ["Space Grotesk", "sans-serif"],
+          "title-lg": ["Space Grotesk", "Manrope", "sans-serif"],
+          "body-md": ["Manrope", "sans-serif"],
+          "label-sm": ["Space Grotesk", "monospace"]
+        },
+        "fontSize": {
+          "title-lg": ["17px", {"lineHeight": "1.4", "fontWeight": "600"}],
+          "display-lg": ["64px", {"lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+          "body-md": ["14px", {"lineHeight": "1.7", "fontWeight": "400"}],
+          "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+          "display-lg-mobile": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+          "label-sm": ["11px", {"lineHeight": "1.2", "letterSpacing": "0.14em", "fontWeight": "600"}],
+          "headline-md": ["22px", {"lineHeight": "1.35", "fontWeight": "500"}]
+        },
+        "boxShadow": {
+          "neon-cyan": "0 0 24px -4px rgba(0, 212, 255, 0.4)",
+          "neon-blue": "0 0 30px -6px rgba(37, 99, 235, 0.5)",
+          "glow-subtle": "0 0 40px -10px rgba(56, 189, 248, 0.15)"
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .deep-space-grid {
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.12) 0%, transparent 60%),
+      radial-gradient(circle at 85% 30%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+      linear-gradient(to bottom, #040814, #02040a);
+  }
+  .cosmic-stars {
+    background-image: 
+      radial-gradient(1px 1px at 25px 35px, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 80px 120px, rgba(56, 189, 248, 0.8), rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 160px 50px, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 230px 190px, rgba(0, 212, 255, 0.7), rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 340px 150px, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 420px 240px, rgba(147, 197, 253, 0.6), rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 450px 300px;
+  }
+  .panel-orbital-glow {
+    box-shadow: 0 0 25px -5px rgba(0, 212, 255, 0.15), inset 0 0 15px -3px rgba(56, 189, 248, 0.1);
+  }
+  .orbital-border-active {
+    border-color: rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.35);
+  }
+  .glow-cyan-text {
+    text-shadow: 0 0 14px rgba(0, 212, 255, 0.5);
+  }
+  .telemetry-radar-ring {
+    border: 1px dashed rgba(56, 189, 248, 0.25);
+  }
+  .responsive-side-padding {
+    padding-left: 4vw !important;
+    padding-right: 4vw !important;
+  }
+  @media (min-width: 768px) {
+    .responsive-side-padding {
+      padding-left: 7vw !important;
+      padding-right: 7vw !important;
+    }
+  }
+  @media (min-width: 1024px) {
+    .responsive-side-padding {
+      padding-left: 20vw !important;
+      padding-right: 20vw !important;
+    }
+  }
+  html {
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+</style>
+</head>
+<body class="bg-space-deep text-text-primary font-body-md deep-space-grid relative min-h-screen overflow-x-hidden selection:bg-glow-cyan selection:text-space-void">
+<div class="fixed inset-0 cosmic-stars pointer-events-none opacity-40 z-0"></div>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-[#030814]/80 backdrop-blur-xl border-b border-glow-sky/15 transition-all duration-300 responsive-side-padding">
+<a class="flex items-center shrink-0" href="index.html">
+<img alt="UniverseHost - Simplified Cloud Hosting Solutions" class="h-8 sm:h-10 md:h-12 w-auto object-contain" src="./images/UniverseHost_-_White_Horizontal_Logo.png">
+</a>
+<nav class="hidden md:flex gap-8 items-center text-sm tracking-wide">
+<a class="text-text-muted hover:text-white hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)] transition-all font-title-lg" href="index.html">Home</a>
+<a class="text-text-muted hover:text-white hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)] transition-all font-title-lg" href="our-services.html">Our Services</a>
+<a class="text-glow-cyan font-semibold border-b-2 border-glow-cyan pb-1 drop-shadow-[0_0_8px_rgba(0,212,255,0.6)] font-title-lg" href="our-work.html">Our Work</a>
+<a class="text-text-muted hover:text-white hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)] transition-all font-title-lg" href="about-us.html">About Us</a>
+<a class="text-text-muted hover:text-white hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.6)] transition-all font-title-lg" href="contact-us.html">Contact Us</a>
+</nav>
+<div class="flex items-center gap-2.5 md:gap-4">
+<a href="get-a-quote.html" class="bg-gradient-to-r from-secondary to-[#0284c7] text-white border border-glow-sky/40 px-3.5 py-1.5 md:px-6 md:py-2.5 rounded-full font-title-lg text-xs md:text-sm tracking-wider uppercase font-semibold transition-all hover:shadow-[0_0_20px_rgba(0,212,255,0.5)] hover:border-glow-cyan active:scale-95 whitespace-nowrap">
+    Get a Quote
+</a>
+<button aria-expanded="false" aria-label="Toggle navigation menu" class="md:hidden flex items-center justify-center w-9 h-9 rounded-lg bg-surface-container/80 border border-glow-sky/30 text-glow-cyan hover:text-white hover:border-glow-cyan transition-all active:scale-95" id="mobile-menu-btn" onclick="const m=document.getElementById('mobile-menu'),i=this.querySelector('span');m.classList.toggle('hidden');m.classList.toggle('flex');const open=!m.classList.contains('hidden');this.setAttribute('aria-expanded',open);i.textContent=open?'close':'menu';" type="button">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+</div>
+<nav class="hidden md:hidden absolute top-full left-0 w-full bg-[#030814]/95 backdrop-blur-2xl border-b border-glow-sky/20 py-4 flex-col gap-3 shadow-[0_15px_30px_rgba(0,0,0,0.85)] responsive-side-padding" id="mobile-menu">
+<a class="text-text-muted hover:text-white py-1.5 pl-3 transition-all font-title-lg text-sm" href="index.html">Home</a>
+<a class="text-text-muted hover:text-white py-1.5 pl-3 transition-all font-title-lg text-sm" href="our-services.html">Our Services</a>
+<a class="text-glow-cyan font-semibold py-1.5 border-l-2 border-glow-cyan pl-3 drop-shadow-[0_0_8px_rgba(0,212,255,0.6)] font-title-lg text-sm" href="our-work.html">Our Work</a>
+<a class="text-text-muted hover:text-white py-1.5 pl-3 transition-all font-title-lg text-sm" href="about-us.html">About Us</a>
+<a class="text-text-muted hover:text-white py-1.5 pl-3 transition-all font-title-lg text-sm" href="contact-us.html">Contact Us</a>
+</nav>
+</header>
+<main class="pt-32 pb-24 relative z-10">
+<!-- Hero Section -->
+<section class="mb-20 relative px-margin-mobile md:px-margin-desktop responsive-side-padding">
+<div class="max-w-4xl relative">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/50 border border-glow-cyan/30 mb-5 shadow-[0_0_15px_rgba(0,212,255,0.15)]">
+<span class="w-1.5 h-1.5 rounded-full bg-glow-cyan animate-pulse"></span>
+<p class="text-glow-cyan font-label-sm text-xs font-semibold tracking-widest uppercase">Missions Completed // Telemetry Active</p>
+</div>
+<h1 class="font-display-lg text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white tracking-tight mb-6 leading-[1.05]">
+    Galactic Precision in <span class="text-transparent bg-clip-text bg-gradient-to-r from-glow-cyan via-sky-300 to-electric-blue font-normal">Every Deployment</span>
+</h1>
+<p class="font-body-md text-lg md:text-xl text-text-muted max-w-2xl font-light leading-relaxed">
+    From non-profit foundations to global e-commerce, we engineer high-performance cloud environments for the visionaries of today.
+</p>
+</div>
+</section>
+<!-- Filters & Map Toggle -->
+<section class="mb-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 px-margin-mobile md:px-margin-desktop responsive-side-padding">
+<div class="flex flex-wrap gap-2.5">
+<button class="px-5 py-2 rounded-full bg-glow-cyan text-space-deep font-title-lg text-sm font-semibold shadow-[0_0_20px_rgba(0,212,255,0.4)] border border-glow-cyan transition-all">All Missions</button>
+<button class="px-5 py-2 rounded-full bg-space-void/90 text-text-muted hover:text-white font-title-lg text-sm font-medium border border-surface-glass-border/60 hover:border-glow-cyan/50 hover:bg-cyan-950/30 transition-all">Nonprofit</button>
+<button class="px-5 py-2 rounded-full bg-space-void/90 text-text-muted hover:text-white font-title-lg text-sm font-medium border border-surface-glass-border/60 hover:border-glow-cyan/50 hover:bg-cyan-950/30 transition-all">E-commerce</button>
+<button class="px-5 py-2 rounded-full bg-space-void/90 text-text-muted hover:text-white font-title-lg text-sm font-medium border border-surface-glass-border/60 hover:border-glow-cyan/50 hover:bg-cyan-950/30 transition-all">Leisure</button>
+</div>
+<div class="flex items-center gap-1.5 bg-space-void/90 p-1.5 rounded-full border border-surface-glass-border/70 backdrop-blur-md">
+<button class="px-4 py-1.5 rounded-full bg-cyan-950/70 text-glow-cyan border border-glow-cyan/40 text-xs font-semibold flex items-center gap-2 shadow-[0_0_12px_rgba(0,212,255,0.2)]">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+    Grid
+</button>
+<button class="px-4 py-1.5 rounded-full text-text-muted hover:text-white text-xs font-semibold flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">map</span>
+    Global Reach
+</button>
+</div>
+</section>
+<!-- Portfolio Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6 px-margin-mobile md:px-margin-desktop responsive-side-padding">
+<!-- S.E.E. Foundation -->
+<div class="md:col-span-8 group cursor-pointer">
+<div class="relative overflow-hidden rounded-2xl bg-space-void/80 border border-surface-glass-border group-hover:border-glow-cyan/60 h-[500px] panel-orbital-glow transition-all duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80" data-alt="A professional, clean digital interface showcase for a non-profit foundation. The design features soft blue and white tones with high-quality photography of community impact. The lighting is bright and optimistic, reflecting a corporate modern aesthetic with glassmorphic elements and spacious layout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW0w2XL_eDGTSj1vnWvj_lNnKH2HVEBGzAKGY0PPpCUG6EjNHGGXPmmX7broBvoFBOlo73VaPMaw41rhbA72GiTiyaZjnnHQmWDBtDhOTqCqp5L_Z1CMnieyv1eQWYxm_ICTCpTcjz9uj7PKGvmpyVAQbe_op1zAZx09UCr1uq-4UOQns6YV-tC9fXkxNwf8lQJ9jqwdEvBEwqNH3gNn_qhT2YHgUGxqDuZEdtS1TaQnbl0e-4bEd7kAhNI1f0ymEvAmsVzQvLxM8">
+<div class="absolute inset-0 bg-gradient-to-t from-space-abyss via-space-deep/85 to-transparent flex flex-col justify-end p-8 md:p-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 rounded-full bg-glow-cyan shadow-[0_0_8px_#00d4ff]"></span>
+<span class="font-label-sm text-glow-cyan text-xs font-bold tracking-widest uppercase">Nonprofit • USA</span>
+</div>
+<h3 class="font-display-lg text-2xl md:text-3xl text-white font-medium mb-3 group-hover:text-glow-cyan transition-colors">S.E.E. Foundation</h3>
+<p class="max-w-xl font-body-md text-text-muted text-sm md:text-base mb-6 leading-relaxed">Build: Orchestrated a global content delivery network (CDN) to ensure zero-latency resource access across three continents.</p>
+<div class="flex flex-wrap gap-3">
+<span class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-950/60 border border-glow-cyan/40 text-glow-cyan font-label-sm text-xs font-semibold shadow-[0_0_10px_rgba(0,212,255,0.2)]">
+<span class="material-symbols-outlined text-sm">speed</span> 99.9% Uptime
+</span>
+<span class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-950/60 border border-glow-cyan/40 text-glow-cyan font-label-sm text-xs font-semibold shadow-[0_0_10px_rgba(0,212,255,0.2)]">
+<span class="material-symbols-outlined text-sm">public</span> Global CDN
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tipsy Cow Lollies -->
+<div class="md:col-span-4 group cursor-pointer">
+<div class="relative overflow-hidden rounded-2xl bg-space-void/80 border border-surface-glass-border group-hover:border-glow-cyan/60 h-[500px] panel-orbital-glow transition-all duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80" data-alt="A vibrant, playful e-commerce website design for a boutique dessert brand. The style is modern and high-end, featuring bold typography and crisp product photography of colorful frozen treats. The background uses a soft lavender glassmorphic effect with orbital geometric shapes in the periphery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWD6WXwDCcARgVi1zN2nVA9g7tCRdlfQu0XeMvwBOUrXnbgZWRgc8nkrFczZhbbiznfnxKJJ3FzjVYa1Y7Su6rdoW0vKA92VL_oGAqRLn-Sje6CWbmGmNDyEt6olO9pw0MfcnamxsE0GDNq1yQqs8XfyuWDQRO37kbRAtc_GZYQoRxu5ERq4h77DyxbXtOtzGORxUip-4RnJ02oAXCXeVGMkrxwedP72wxijqm5nm9ae8-CJ6T3KQ9jy66RvLQ81vw0O5uSWCx2mE">
+<div class="absolute inset-0 bg-gradient-to-t from-space-abyss via-space-deep/85 to-transparent flex flex-col justify-end p-8">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 rounded-full bg-glow-cyan shadow-[0_0_8px_#00d4ff]"></span>
+<span class="font-label-sm text-glow-cyan text-xs font-bold tracking-widest uppercase">E-commerce • SA</span>
+</div>
+<h3 class="font-display-lg text-2xl text-white font-medium mb-2 group-hover:text-glow-cyan transition-colors">Tipsy Cow Lollies</h3>
+<p class="font-body-md text-text-muted text-sm leading-relaxed mb-4">Auto-scaling hosting cluster designed for viral seasonal spikes.</p>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-cyan-950/50 border border-glow-cyan/30 text-glow-cyan text-xs font-semibold">Auto-Scale Node</span>
+</div>
+</div>
+</div>
+</div>
+<!-- K1 Karting -->
+<div class="md:col-span-4 group cursor-pointer">
+<div class="relative overflow-hidden rounded-2xl bg-space-void/80 border border-surface-glass-border group-hover:border-glow-cyan/60 h-[400px] panel-orbital-glow transition-all duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80" data-alt="A high-performance booking system interface for an indoor karting arena. The aesthetic is dark and tech-focused with neon blue accents. The UI is clean, emphasizing speed and real-time availability. Low-key dramatic lighting highlights the precision of the booking engine." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbdoVxv4vRtBDS8f8CXw_NUSo03HLhkYE6uM-uASu07Ip_ohKQrr4fd3N5t9qWGsMXugOgnpoNX2vTUD-9I6cYRLopE55HxsuwDbWLN3MgsOTl9s5C1VF3ngScoxXRZwzPPhHKDjEYgrYR1v_-Ic_-sG7aEZwNNtANjLLrhsODyNs6SkMdP4vLsVoI_eQO5XPc42i6ajMyWFyrVaopj1Snk6Kt5fzZkzYaaFhxgm5BDJx-vNanMWPNWYqFzllC-GKmqYay5uj3Dbc">
+<div class="absolute inset-0 bg-gradient-to-t from-space-abyss via-space-deep/85 to-transparent flex flex-col justify-end p-8">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 rounded-full bg-glow-cyan shadow-[0_0_8px_#00d4ff]"></span>
+<span class="font-label-sm text-glow-cyan text-xs font-bold tracking-widest uppercase">Leisure • UK</span>
+</div>
+<h3 class="font-display-lg text-2xl text-white font-medium mb-2 group-hover:text-glow-cyan transition-colors">K1 Karting</h3>
+<p class="font-body-md text-text-muted text-sm leading-relaxed mb-4">Real-time booking engine integration with ultra-low latency database.</p>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-cyan-950/50 border border-glow-cyan/30 text-glow-cyan text-xs font-semibold">&lt;5ms Latency</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Community Sound UK -->
+<div class="md:col-span-8 group cursor-pointer">
+<div class="relative overflow-hidden rounded-2xl bg-space-void/80 border border-surface-glass-border group-hover:border-glow-cyan/60 h-[400px] panel-orbital-glow transition-all duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80" data-alt="A dynamic media and radio broadcasting website for a UK community station. The design uses wave-like patterns and glassmorphic player controls. The mood is urban and energetic, with a focus on audio streaming performance. The layout is asymmetric and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA133XGMMKy1gbSmOcGofZrEEZAqufK-nFiNMydQgto9P805TqXQZ98yNZjyApc87dWaa9awcoNjNi-8XIWMiXr7oZ5tTFe6cMMuCd5nk7ptovwSpHTJ_vH9Sb40bIY2sUpqkA_MgRjS1hedmnrqw68bjvyFzP2UiiNLHEhZOtlVpVzL3G8COC6QV_jCJhyIAaJD6n1uNtawMWK7qV0ACOtXeelXzaZNNI2Wo3oYK3ZkFDv6Ea6mOkK4KsTB6Q8nd4esAUUqWmabO0">
+<div class="absolute inset-0 bg-gradient-to-t from-space-abyss via-space-deep/85 to-transparent flex flex-col justify-end p-8 md:p-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 rounded-full bg-glow-cyan shadow-[0_0_8px_#00d4ff]"></span>
+<span class="font-label-sm text-glow-cyan text-xs font-bold tracking-widest uppercase">Nonprofit • UK</span>
+</div>
+<h3 class="font-display-lg text-2xl md:text-3xl text-white font-medium mb-3 group-hover:text-glow-cyan transition-colors">Community Sound UK</h3>
+<p class="max-w-xl font-body-md text-text-muted text-sm md:text-base mb-6 leading-relaxed">Managed high-bandwidth audio streaming environment for 24/7 broadcasting.</p>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-950/60 border border-glow-cyan/40 text-glow-cyan font-label-sm text-xs font-semibold shadow-[0_0_10px_rgba(0,212,255,0.2)]">
+<span class="material-symbols-outlined text-sm">sensors</span> 24/7 Live Relay
+</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pretoria Operations & Client Footprint -->
+<section class="mt-32 px-margin-mobile md:px-margin-desktop responsive-side-padding">
+<div class="bg-space-void/90 border border-surface-glass-border rounded-3xl p-8 md:p-14 relative overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
+<!-- Corner HUD lines -->
+<div class="absolute top-4 left-4 text-[10px] font-mono text-glow-cyan/40 flex items-center gap-2">
+<span class="inline-block w-2 h-2 border-t border-l border-glow-cyan"></span>
+    HQ // ANNLIN, PRETORIA 0066
+</div>
+<div class="absolute top-4 right-4 text-[10px] font-mono text-glow-cyan/40 flex items-center gap-2">
+    CLIENTS // ZA · USA · UK
+    <span class="inline-block w-2 h-2 border-t border-r border-glow-cyan"></span>
+</div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-5">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/50 border border-glow-cyan/30 mb-4 text-glow-cyan font-label-sm text-xs uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-glow-cyan animate-ping"></span>
+    Operations &amp; Client Footprint
+</div>
+<h2 class="font-display-lg text-3xl md:text-4xl text-white font-medium mb-5">Pretoria HQ. Global Clients.</h2>
+<p class="font-body-md text-text-muted text-base mb-8 leading-relaxed">
+    Operating solely out of Annlin, Pretoria (Gauteng), we deliver managed websites backed by LiteSpeed servers, NVMe SSD storage, and built-in CDN for clients in South Africa, Dallas (USA), and London (UK).
+</p>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3.5 rounded-xl bg-cyan-950/20 border border-surface-glass-border hover:border-glow-cyan/50 hover:bg-cyan-950/40 transition-all duration-300">
+<div class="w-10 h-10 rounded-lg bg-cyan-950/80 border border-glow-cyan/40 flex items-center justify-center text-glow-cyan shadow-[0_0_12px_rgba(0,212,255,0.3)]">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="font-display-lg text-white font-medium text-base">Pretoria Headquarters</h4>
+<span class="text-[11px] font-mono text-glow-cyan px-2 py-0.5 rounded bg-glow-cyan/10 border border-glow-cyan/30">HQ ONLINE</span>
+</div>
+<p class="text-xs text-text-muted">Annlin, Pretoria, 0066, Gauteng • Operations Hub</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3.5 rounded-xl bg-cyan-950/20 border border-surface-glass-border hover:border-glow-cyan/50 hover:bg-cyan-950/40 transition-all duration-300">
+<div class="w-10 h-10 rounded-lg bg-cyan-950/80 border border-glow-cyan/40 flex items-center justify-center text-glow-cyan shadow-[0_0_12px_rgba(0,212,255,0.3)]">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="font-display-lg text-white font-medium text-base">London Client Region</h4>
+<span class="text-[11px] font-mono text-glow-cyan px-2 py-0.5 rounded bg-glow-cyan/10 border border-glow-cyan/30">UK CLIENTS</span>
+</div>
+<p class="text-xs text-text-muted">Organizations Served in London, UK • CDN Delivered</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3.5 rounded-xl bg-cyan-950/20 border border-surface-glass-border hover:border-glow-cyan/50 hover:bg-cyan-950/40 transition-all duration-300">
+<div class="w-10 h-10 rounded-lg bg-cyan-950/80 border border-glow-cyan/40 flex items-center justify-center text-glow-cyan shadow-[0_0_12px_rgba(0,212,255,0.3)]">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="font-display-lg text-white font-medium text-base">Dallas Client Region</h4>
+<span class="text-[11px] font-mono text-glow-cyan px-2 py-0.5 rounded bg-glow-cyan/10 border border-glow-cyan/30">USA CLIENTS</span>
+</div>
+<p class="text-xs text-text-muted">Businesses Served in Dallas, USA • CDN Delivered</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Map Viewport -->
+<div class="lg:col-span-7 h-[420px] rounded-2xl bg-space-abyss border border-surface-glass-border relative overflow-hidden shadow-inner flex items-center justify-center">
+<!-- Tactical Grid Background -->
+<div class="absolute inset-0 opacity-25">
+<img alt="World map highlighting Pretoria headquarters and client regions in Dallas and London" class="w-full h-full object-cover mix-blend-luminosity filter contrast-125" data-location="world" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_rhXO-i6kfjqCQSaI7xQPnd_haJlgruo5s_lO7bt3HohO-9hPdbNmr9CuMg4U61v9easwErhv8zQoonUJYns58BrLVfSNnvaZtec1UHBYuh3NYoFYq178zYGgzKYd--IWkORjqgH5p3_ysszGwHho11FpFGw17hGy4qwVryfnMgXVmOuf9iUi5i60iRqgJ-Tde-grdqNqny6YUWe0aUeR1NKdu4rUqArxccl38JYDml6sz0IaNpzR-o6i1cXgbZJUHXjSkw9dv-Q">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-space-abyss via-transparent to-space-abyss/80"></div>
+<!-- Telemetry scan lines -->
+<div class="absolute inset-0 bg-[radial-gradient(#00d4ff_1px,transparent_1px)] [background-size:24px_24px] opacity-15"></div>
+<!-- Dallas Client Marker -->
+<div class="absolute top-[38%] left-[22%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-8 h-8 rounded-full bg-glow-cyan/20 animate-ping"></div>
+<div class="absolute w-5 h-5 rounded-full border border-glow-cyan/60 animate-pulse"></div>
+<div class="w-2.5 h-2.5 bg-glow-cyan rounded-full shadow-[0_0_12px_#00d4ff]"></div>
+</div>
+<span class="mt-2 text-[10px] font-mono text-cyan-200 bg-space-deep/90 border border-glow-cyan/40 px-2 py-0.5 rounded shadow">Dallas // Clients</span>
+</div>
+<!-- London Client Marker -->
+<div class="absolute top-[32%] left-[50%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-8 h-8 rounded-full bg-glow-cyan/20 animate-ping"></div>
+<div class="absolute w-5 h-5 rounded-full border border-glow-cyan/60 animate-pulse"></div>
+<div class="w-2.5 h-2.5 bg-glow-cyan rounded-full shadow-[0_0_12px_#00d4ff]"></div>
+</div>
+<span class="mt-2 text-[10px] font-mono text-cyan-200 bg-space-deep/90 border border-glow-cyan/40 px-2 py-0.5 rounded shadow">London // Clients</span>
+</div>
+<!-- Pretoria HQ Marker -->
+<div class="absolute top-[72%] left-[57%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-8 h-8 rounded-full bg-glow-cyan/20 animate-ping"></div>
+<div class="absolute w-5 h-5 rounded-full border border-glow-cyan/60 animate-pulse"></div>
+<div class="w-2.5 h-2.5 bg-glow-cyan rounded-full shadow-[0_0_12px_#00d4ff]"></div>
+</div>
+<span class="mt-2 text-[10px] font-mono text-cyan-200 bg-space-deep/90 border border-glow-cyan/40 px-2 py-0.5 rounded shadow">Pretoria // HQ 0066</span>
+</div>
+<!-- Connection Vectors (SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none stroke-glow-cyan/40" fill="none">
+<path d="M 160 160 Q 260 90 350 135" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<path d="M 350 135 Q 400 230 405 300" stroke-dasharray="4 4" stroke-width="1.5"></path>
+</svg>
+<!-- Bottom Hosting Specs Bar -->
+<div class="absolute bottom-3 left-4 right-4 flex justify-between items-center text-[10px] font-mono text-text-dim border-t border-surface-glass-border/40 pt-2">
+<span class="">STACK: LITESPEED + NVMe</span>
+<span class="text-glow-cyan">UPTIME: 99.9% GUARANTEE</span>
+<span class="">CDN + FREE SSL + BACKUPS</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Command Module Banner -->
+<section class="mt-32 text-center px-margin-mobile md:px-margin-desktop responsive-side-padding">
+<div class="w-full rounded-3xl bg-gradient-to-b from-space-void via-space-deep to-space-abyss border border-surface-glass-border p-12 md:p-16 relative overflow-hidden shadow-[0_0_60px_rgba(0,212,255,0.08)]">
+<!-- Glow accent -->
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-glow-cyan/15 blur-3xl rounded-full pointer-events-none"></div>
+<span class="text-glow-cyan font-mono text-xs tracking-widest uppercase mb-3 inline-block">// SYSTEM INITIALIZATION</span>
+<h2 class="font-display-lg text-3xl md:text-5xl text-white font-normal mb-5 leading-tight">Ready to launch your mission?</h2>
+<p class="font-body-md text-text-muted max-w-xl mx-auto mb-10 text-base md:text-lg leading-relaxed">
+    We don't just host websites; we engineer the foundations of your digital future.
+</p>
+<button class="bg-electric-blue hover:bg-blue-500 text-white px-10 py-4 rounded-full font-title-lg text-base md:text-lg font-semibold shadow-[0_0_30px_rgba(37,99,235,0.5)] hover:shadow-[0_0_40px_rgba(0,212,255,0.6)] border border-cyan-400/40 hover:scale-105 active:scale-95 transition-all duration-300">
+    Start Your Deployment
+</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-margin-mobile md:px-margin-desktop pt-16 pb-24 md:pb-10 bg-[#02050e] border-t border-cyan-500/20 text-slate-400 responsive-side-padding">
+    <div class="w-full max-w-7xl mx-auto">
+
+      <!-- 3-Column Main Content Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+
+        <!-- Column 1: Brand Logo, Description & Social Icons -->
+        <div class="flex flex-col items-start max-w-xs">
+          <!-- UniverseHost White Horizontal Logo -->
+          <!-- Update the `src` path if your image is inside a subfolder (e.g., images/UniverseHost - White Horizontal Logo.png) -->
+          <a href="index.html" class="inline-block mb-5 focus:outline-none" aria-label="UniverseHost Home">
+            <img
+              id="universehost-logo"
+              src="./images/UniverseHost_-_White_Horizontal_Logo.png"
+              alt="UniverseHost — Simplified Cloud Hosting Solutions"
+              class="h-16 w-auto object-contain"
+            />
+          </a>
+
+          <!-- Tagline Paragraph -->
+          <p class="font-body-md text-sm text-slate-400 mb-6 leading-relaxed">
+            Galactic Precision in Cloud Hosting. Empowering your mission from Pretoria to the stars.
+          </p>
+
+          <!-- Social & Contact Icons: LinkedIn, Instagram, Facebook, Email -->
+          <div class="flex items-center gap-3">
+            <!-- LinkedIn -->
+            <a
+              href="https://www.linkedin.com/company/74553842"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="UniverseHost on LinkedIn"
+              class="w-9 h-9 rounded-lg bg-slate-900/90 border border-cyan-500/20 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/60 transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a
+              href="https://www.instagram.com/universe_host/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="UniverseHost on Instagram"
+              class="w-9 h-9 rounded-lg bg-slate-900/90 border border-cyan-500/20 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/60 transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+              </svg>
+            </a>
+
+            <!-- Facebook -->
+            <a
+              href="https://www.facebook.com/Universe.Host21"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="UniverseHost on Facebook"
+              class="w-9 h-9 rounded-lg bg-slate-900/90 border border-cyan-500/20 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/60 transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+              </svg>
+            </a>
+
+            <!-- Email -->
+            <a
+              href="mailto:info@universehost.co.za"
+              aria-label="Email UniverseHost"
+              class="w-9 h-9 rounded-lg bg-slate-900/90 border border-cyan-500/20 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/60 transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="flex flex-col gap-3 text-sm md:justify-self-center">
+          <h5 class="font-label-sm text-xs text-cyan-400 font-semibold uppercase tracking-widest mb-1">
+            Quick Links
+          </h5>
+          <a class="text-slate-400 font-semibold hover:text-cyan-300 transition-colors" href="about-us.html">
+            About Us
+          </a>
+          <a class="text-slate-400 hover:text-cyan-300 transition-colors" href="our-services.html">
+            Our Services
+          </a>
+          <a class="text-slate-400 hover:text-cyan-300 transition-colors" href="contact-us.html">
+            Contact Us
+          </a>
+        </div>
+
+        <!-- Column 3: Legal -->
+        <div class="flex flex-col gap-3 text-sm md:justify-self-end">
+          <h5 class="font-label-sm text-xs text-cyan-400 font-semibold uppercase tracking-widest mb-1">
+            Legal
+          </h5>
+          <a class="text-slate-400 hover:text-cyan-300 transition-colors" href="#">
+            Privacy Policy
+          </a>
+          <a class="text-slate-400 hover:text-cyan-300 transition-colors" href="#">
+            Terms of Service
+          </a>
+          <a class="text-slate-400 hover:text-cyan-300 transition-colors" href="#">
+            SLA
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Full-Width Bottom Copyright Row (Vertically Middle & Horizontally Centre Aligned) -->
+      <div class="w-full mt-14 pt-8 border-t border-slate-800/80 flex items-center justify-center text-center">
+        <p class="font-body-md text-xs text-slate-300">
+          © <span class="copyright-year">2026</span> UniverseHost. Galactic Precision in Cloud Hosting.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+<!-- Floating WhatsApp Business Button -->
+<a
+  href="https://wa.me/27645064319"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with UniverseHost on WhatsApp (+27 64 506 4319)"
+  class="fixed z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-[0_8px_28px_rgba(37,211,102,0.45),0_0_20px_rgba(0,212,255,0.25)] border border-white/25 hover:scale-105 hover:shadow-[0_10px_32px_rgba(37,211,102,0.65)] active:scale-95 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+  style="bottom: max(1.75rem, calc(env(safe-area-inset-bottom, 0px) + 1.25rem)); right: max(1.75rem, calc(env(safe-area-inset-right, 0px) + 1.25rem));"
+>
+  <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.19-.31a8.19 8.19 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.56c.12.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.07-.1-.23-.17-.48-.29s-1.48-.73-1.71-.81c-.23-.09-.4-.13-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48Z" />
+  </svg>
+</a>
+<script>
+  // Automatic copyright year rollover
+  document.querySelectorAll('.copyright-year').forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+
+  // Micro-interactions for navigation (matched to index.html)
+  window.addEventListener('scroll', () => {
+    const header = document.querySelector('header');
+    if (window.scrollY > 40) {
+      header.classList.add('py-3', 'bg-[#030814]/95', 'shadow-[0_10px_30px_rgba(0,0,0,0.8)]');
+      header.classList.remove('py-4', 'bg-[#030814]/80');
+    } else {
+      header.classList.add('py-4', 'bg-[#030814]/80');
+      header.classList.remove('py-3', 'bg-[#030814]/95', 'shadow-[0_10px_30px_rgba(0,0,0,0.8)]');
+    }
+  });
+</script>
+</body>
+</html>
